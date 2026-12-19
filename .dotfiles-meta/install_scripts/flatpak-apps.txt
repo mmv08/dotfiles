@@ -8,3 +8,4 @@ org.telegram.desktop
 org.localsend.localsend_app
 com.todoist.Todoist
 us.zoom.Zoom
+it.mijorus.gearlever

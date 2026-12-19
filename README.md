@@ -1,1 +1,38 @@
-.dotfiles-meta/README.md
+# Dotfiles
+
+Fedora dotfiles tracked in-place in `$HOME` using a bare Git repo at `~/.dotfiles`.
+
+## Setup
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mmv08/dotfiles/master/.dotfiles-meta/bootstrap.sh | bash
+```
+
+Clones the bare repo, backs up conflicting files to `~/.dotfiles-meta/backups/`, checks out dotfiles, and runs `.dotfiles-meta/install.sh`.
+
+## Usage
+
+```bash
+# Manage tracked files
+dot status
+dot add ~/.config/example && dot commit -m "Add example" && dot push
+
+# Re-run all installers (idempotent)
+~/.dotfiles-meta/install.sh
+
+# Or run an individual installer directly
+~/.dotfiles-meta/install_scripts/install_rust.sh
+```
+
+## Included
+
+- **Shell & CLI**: Zsh (Oh My Zsh, `zsh-autosuggestions`, `zsh-bat`, `zsh-syntax-highlighting`), Starship, Zellij, `bat`, `lsd`, `ripgrep`, `btop`, `fastfetch`
+- **Languages & Tooling**: Node.js (nvm + Claude Code, Codex), Rust (`rustup`), Go, Podman, C/dev tool groups
+- **Apps & Editors**: VS Code, Zed, JetBrains Toolbox, OpenCode, 1Password, Ulauncher, Flathub apps (incl. Gear Lever)
+- **Desktop**: Inconsolata Nerd Font, GNOME extensions (Dash to Dock, AppIndicator, Tactile, Astra Monitor), window/keybinding settings
+
+## Layout
+
+- `.dotfiles-meta/bootstrap.sh` — bare-repo clone/update, conflict backup, and entrypoint
+- `.dotfiles-meta/install.sh` — runs all installers in `install_scripts/` and logs to `~/.dotfiles-install.log`
+- `.dotfiles-meta/install_scripts/` — standalone, idempotent per-tool installers plus `dnf-packages.txt` and `flatpak-apps.txt`

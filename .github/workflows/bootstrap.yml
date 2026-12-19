@@ -8,57 +8,32 @@ on:
 
 jobs:
   bootstrap-test:
-    name: Test Bootstrap Script
+    name: Test Bootstrap
     runs-on: ubuntu-latest
     container:
       image: fedora:latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
+      - name: Install prerequisites
+        run: dnf install -y curl git sudo
 
-      - name: Prepare system
-        run: |
-          dnf upgrade --refresh -y
-          dnf install -y curl git sudo
+      - uses: actions/checkout@v4
 
       - name: Run bootstrap (first pass)
-        run: bash .dotfiles-meta/bootstrap.sh
+        run: DOTFILES_REPO="$PWD" bash .dotfiles-meta/bootstrap.sh
 
-      - name: Show installation log
+      - name: Show installation log (first pass)
         if: always()
-        run: |
-          echo "=== Installation Log ==="
-          cat "$HOME/.dotfiles-install.log" || echo "Log file not found"
+        run: cat "$HOME/.dotfiles-install.log" || echo "Log file not found"
 
-      - name: Capture .zshrc after first pass
-        run: |
-          if [ ! -f "$HOME/.zshrc" ]; then
-            echo "Expected $HOME/.zshrc to be created after first run"; exit 1
-          fi
-          cp "$HOME/.zshrc" ./.zshrc.first
-          echo "ZSHRC_SHA_FIRST=$(sha256sum "$HOME/.zshrc" | awk '{print $1}')" >> $GITHUB_ENV
+      - name: Verify .zshrc unchanged (first pass)
+        run: diff -u ./.zshrc "$HOME/.zshrc"
 
-      - name: Run bootstrap (idempotency check)
-        run: bash .dotfiles-meta/bootstrap.sh
+      - name: Run bootstrap (second pass)
+        run: DOTFILES_REPO="$PWD" bash .dotfiles-meta/bootstrap.sh
 
-      - name: Show installation log (second run)
+      - name: Show installation log (second pass)
         if: always()
-        run: |
-          echo "=== Installation Log (Second Run) ==="
-          cat "$HOME/.dotfiles-install.log" || echo "Log file not found"
+        run: cat "$HOME/.dotfiles-install.log" || echo "Log file not found"
 
-      - name: Verify .zshrc idempotency
-        run: |
-          if [ ! -f "$HOME/.zshrc" ]; then
-            echo "Error: $HOME/.zshrc missing after second run"; exit 1
-          fi
-          ZSHRC_SHA_SECOND=$(sha256sum "$HOME/.zshrc" | awk '{print $1}')
-          if [ "${ZSHRC_SHA_FIRST:-}" != "$ZSHRC_SHA_SECOND" ]; then
-            echo "Idempotency check failed: .zshrc changed between runs"
-            echo "First:  $ZSHRC_SHA_FIRST"
-            echo "Second: $ZSHRC_SHA_SECOND"
-            echo
-            echo 'Unified diff:'
-            diff -u ./.zshrc.first "$HOME/.zshrc" || true
-            exit 1
-          fi
+      - name: Verify .zshrc unchanged (second pass)
+        run: diff -u ./.zshrc "$HOME/.zshrc"
