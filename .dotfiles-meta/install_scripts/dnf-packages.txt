@@ -1,12 +1,32 @@
-fastfetch
-gcc
-clang
-btop
+# Build & utilities
+curl
 wget
+unzip
+jq
+clang
+openssl-devel
+fuse
+fuse-libs
+
+# Shell & CLI
+zsh
 zsh-syntax-highlighting
 bat
 lsd
+ripgrep
+fastfetch
+btop
+
+# Containers
+podman
+podman-compose
+buildah
+skopeo
+
+# Desktop
+flatpak
 wmctrl
 ulauncher
-ripgrep
-openssl-devel
+gnome-extensions-app
+gnome-shell-extension-dash-to-dock
+gnome-shell-extension-appindicator

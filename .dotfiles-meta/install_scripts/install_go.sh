@@ -4,34 +4,23 @@ set -euo pipefail
 SCRIPT_DIR="$(dirname "$(readlink -f "$0")")"
 source "$SCRIPT_DIR/utils.sh"
 
-PREFIX="/usr/local"
-if [[ $# -ge 1 && $1 == "--user" ]]; then
-  PREFIX="$HOME/.local"
-  mkdir -p "$PREFIX"
-  SUDO=""
-else
-  SUDO="sudo"
+install_pkgs curl
+latest="$(curl -fsSL 'https://go.dev/VERSION?m=text' | head -n1)"
+[ -n "$latest" ] || { echo "Couldn't determine latest Go version" >&2; exit 1; }
+
+if has_cmd go && [ "$(go version | awk '{print $3}')" = "$latest" ]; then
+  echo "Go $latest already installed"
+  exit 0
 fi
 
-LATEST=$(curl -fsSL https://go.dev/VERSION?m=text | head -n1)
-[[ -z "$LATEST" ]] && { echo "Couldn't determine latest version"; exit 1; }
-
-ARCH=$(uname -m)
-case "$ARCH" in
-  x86_64) GOARCH=amd64 ;;
-  aarch64) GOARCH=arm64 ;;
-  *) echo "Unsupported architecture: $ARCH"; exit 1 ;;
+case "$(uname -m)" in
+  x86_64) goarch=amd64 ;;
+  aarch64) goarch=arm64 ;;
+  *) echo "Unsupported architecture: $(uname -m)" >&2; exit 1 ;;
 esac
 
-TARBALL="$LATEST.linux-$GOARCH.tar.gz"
-URL="https://go.dev/dl/$TARBALL"
-curl -fsSL "$URL" -o "/tmp/$TARBALL"
-
-$SUDO rm -rf "$PREFIX/go"
-$SUDO tar -C "$PREFIX" -xzf "/tmp/$TARBALL"
-
-add_to_shell_rc "# Go toolchain
-export PATH=\$PATH:$PREFIX/go/bin"
-
-rm -f "/tmp/$TARBALL"
-echo "Go $LATEST installed"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+curl -fsSL "https://go.dev/dl/${latest}.linux-${goarch}.tar.gz" -o "$tmp/go.tar.gz"
+sudo rm -rf /usr/local/go
+sudo tar -C /usr/local -xzf "$tmp/go.tar.gz"
