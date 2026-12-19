@@ -27,7 +27,6 @@ skopeo
 # Desktop
 flatpak
 wmctrl
-ulauncher
 gnome-extensions-app
 gnome-shell-extension-dash-to-dock
 gnome-shell-extension-appindicator

@@ -16,13 +16,9 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
 
 # PATH
-export ANDROID_HOME="$HOME/Android/Sdk"
 typeset -U path
 path=(
   "$HOME/.opencode/bin"
-  "$ANDROID_HOME/platform-tools"
-  "$ANDROID_HOME/emulator"
-  "$ANDROID_HOME/cmdline-tools/latest/bin"
   "$HOME/.local/bin"
   $path
   "$HOME/.foundry/bin"
