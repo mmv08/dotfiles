@@ -19,24 +19,3 @@ install_pkgs() {
     sudo dnf install -y "${missing[@]}"
   fi
 }
-
-install_github_bin() {
-  local bin="$1" repo="$2" arch latest current
-  install_pkgs curl
-  arch="$(uname -m)"
-  case "$arch" in
-    x86_64|aarch64) ;;
-    *) echo "Unsupported architecture: $arch" >&2; return 1 ;;
-  esac
-
-  if has_cmd "$bin"; then
-    latest="$(curl -fsSL -o /dev/null -w '%{url_effective}' "https://github.com/$repo/releases/latest")"
-    latest="${latest##*/v}"
-    current="$("$bin" --version | awk 'NR==1 {print $2}')"
-    [ "$current" = "$latest" ] && return 0
-  fi
-
-  curl -fsSL "https://github.com/$repo/releases/latest/download/${bin}-${arch}-unknown-linux-musl.tar.gz" \
-    | sudo tar -xz --no-same-owner -C /usr/local/bin "$bin"
-  sudo chmod 0755 "/usr/local/bin/$bin"
-}

@@ -8,7 +8,6 @@ install_pkgs curl unzip gnome-extensions-app gnome-shell-extension-dash-to-dock 
 
 ext_base="$HOME/.local/share/gnome-shell/extensions"
 declare -A manual_exts=(
-  ["tactile@lundal.io"]="https://extensions.gnome.org/extension-data/tactilelundal.io.v34.shell-extension.zip"
   ["monitor@astraext.github.io"]="https://extensions.gnome.org/extension-data/monitorastraext.github.io.v35.shell-extension.zip"
 )
 
@@ -30,7 +29,6 @@ if has_cmd gnome-extensions; then
   for uuid in \
     dash-to-dock@micxgx.gmail.com \
     appindicatorsupport@rgcjonas.gmail.com \
-    tactile@lundal.io \
     monitor@astraext.github.io; do
     gnome-extensions enable "$uuid" 2>/dev/null || echo "Warning: could not enable $uuid (re-login may be required)"
   done
