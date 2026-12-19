@@ -18,6 +18,4 @@ nvm install --lts
 nvm alias default 'lts/*'
 set -u
 
-npm install -g \
-  @anthropic-ai/claude-code \
-  @openai/codex
+npm install -g @openai/codex
