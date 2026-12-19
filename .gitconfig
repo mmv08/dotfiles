@@ -1,16 +1,22 @@
 [user]
 	name = Mikhail Mikheev
 	email = 16622558+mmv08@users.noreply.github.com
-	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICkyeZHiqYDSmPhvkrkiCbvgHFOHVl71LAT0oEZqJm+C
+	signingKey = key::ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBIfA/DfT1xjnIU3oz66m5W3pV0PX72j55Rqammad21154fhvUudauqqt3yQDSsEiyT9vJuM3m4+OsCG86RWR/OhyyD3PrjKrWn3YtUNB6/BUgonG0r9dKpYJcxu3jgDRFw==
 
 [pull]
 	rebase = false
 
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+
 [gpg]
 	format = ssh
 
-[gpg "ssh"]
-	program = "/opt/1Password/op-ssh-sign"
-
 [commit]
-	gpgsign = true
+	gpgSign = true
+
+[gpg "ssh"]
+	allowedSignersFile = ~/.ssh/allowed_signers

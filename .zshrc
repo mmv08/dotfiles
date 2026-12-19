@@ -29,6 +29,9 @@ path=(
   /usr/local/go/bin
 )
 
+# Bitwarden SSH agent (Flatpak)
+export SSH_AUTH_SOCK="$HOME/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock"
+
 # Syntax highlighting & prompt (keep last)
 [ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && \
   source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

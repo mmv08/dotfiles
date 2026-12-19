@@ -20,12 +20,6 @@ install_pkgs() {
   fi
 }
 
-add_rpm_repo() {
-  local file="$1" gpg_key="$2"
-  [ -f "$file" ] || sudo rpm --import "$gpg_key"
-  sudo tee "$file" >/dev/null
-}
-
 install_github_bin() {
   local bin="$1" repo="$2" arch latest current
   install_pkgs curl
