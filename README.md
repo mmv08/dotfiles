@@ -28,7 +28,7 @@ dot add ~/.config/example && dot commit -m "Add example" && dot push
 
 - **Shell & CLI**: Zsh (Oh My Zsh, `zsh-autosuggestions`, `zsh-bat`, `zsh-syntax-highlighting`), Starship, Zellij, `bat`, `lsd`, `ripgrep`, `btop`, `fastfetch`
 - **Languages & Tooling**: Node.js (nvm + Claude Code, Codex), Rust (`rustup`), Go, Podman, C/dev tool groups
-- **Apps & Editors**: VS Code, Zed, JetBrains Toolbox, OpenCode, 1Password, Ulauncher, Flathub apps (incl. Gear Lever)
+- **Apps & Editors**: VS Code, Zed, JetBrains Toolbox, OpenCode, Ulauncher, Flathub apps (incl. Bitwarden, Gear Lever)
 - **Desktop**: Inconsolata Nerd Font, GNOME extensions (Dash to Dock, AppIndicator, Tactile, Astra Monitor), window/keybinding settings
 
 ## Layout

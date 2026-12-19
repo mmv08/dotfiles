@@ -1,3 +1,4 @@
+com.bitwarden.desktop
 com.discordapp.Discord
 org.qbittorrent.qBittorrent
 com.slack.Slack
