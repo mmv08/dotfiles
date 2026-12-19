@@ -26,10 +26,10 @@ dot add ~/.config/example && dot commit -m "Add example" && dot push
 
 ## Included
 
-- **Shell & CLI**: Zsh (Oh My Zsh, `zsh-autosuggestions`, `zsh-bat`, `zsh-syntax-highlighting`), Starship, `bat`, `lsd`, `ripgrep`, `btop`, `fastfetch`
-- **Languages & Tooling**: Node.js (nvm + Codex), Rust (`rustup`), Go, Podman, C/dev tool groups
+- **Shell & CLI**: Zsh (Oh My Zsh, `zsh-autosuggestions`, `zsh-bat`, `zsh-syntax-highlighting`), Starship, `gh`, Tailscale, `bat`, `lsd`, `ripgrep`, `btop`, `fastfetch`
+- **Languages & Tooling**: Node.js (nvm + Codex), Rust (`rustup`), Go, Foundry, Podman, C/dev tool groups
 - **Apps & Editors**: VS Code, Zed, Antigravity (App + `agy` CLI), Claude Code (native), OpenCode, ChatGPT, T3 Code, Flathub apps (incl. Bitwarden, Gear Lever)
-- **Desktop**: Inconsolata Nerd Font, GNOME extensions (Dash to Dock, AppIndicator, Astra Monitor, [Gnomeethyst](https://github.com/mmv08/gnomeethyst)), window/keybinding settings
+- **Desktop**: Inconsolata Nerd Font, GNOME extensions (Dash to Dock, AppIndicator, Caffeine, Astra Monitor, [Gnomeethyst](https://github.com/mmv08/gnomeethyst)), window/keybinding settings
 
 ## Layout
 
